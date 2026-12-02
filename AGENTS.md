@@ -194,24 +194,18 @@ deterministic and platform-independent.
   third-party applications merely to complete UAT.
 - Treat unsaved Notepad tabs and equivalent application state as user data.
 
-## Local build and evidence retention
+## Local builds and disk usage
 
-- After a batch is finished, keep disk use bounded by cleaning only confirmed
-  regenerable historical intermediates and exact archived input copies. Recheck
-  actual processes, current artifacts and next-run dependencies first; old SHA
-  labels alone are not a dependency check. Keep current incremental builds intact.
-- Preserve tracked files, `.git`, unknown inputs, original ZIPs/manifests/WSBs and
-  package/deploy/collection receipts, raw and rotated evidence, evidence indexes,
-  unique binaries and their required symbols. Ignored/untracked is not disposable.
-- Before deleting expanded input payloads, verify the original ZIP against its
-  original receipt and compare each existing input file's path, size and SHA-256
-  with its ZIP entry. Preserve metadata; skip incomplete, ambiguous or unarchived
-  inputs. Record exact deleted paths and ZIP-entry restoration instructions.
-- Limit historical build cleanup to reviewed regenerable files; retain any
-  object/compiler-PDB dependency needed by historical symbols. Do not blanket
-  delete final PDBs, use `git clean -fdx`, follow reparse points, cross the approved
-  repository root, or stop user processes. Keep a small actual-deletion receipt;
-  do not create a general cleanup service or duplicate the repository as backup.
+- Default to one product and reuse one local build directory. Enable existing
+  offline tests on demand and build only the targets relevant to the change.
+- Use the approved isolated desktop only when the change requires real input or
+  window behavior. Deploy only necessary files and clean this project's temporary
+  deployment and generated results after review.
+- Preserve user settings, unknown files, shared environments and Git history.
+  Determine ownership before deleting generated files. Do not follow reparse
+  points, use git clean -fdx or stop another project's resources.
+- Use AquaSnap's published 10 MB storage requirement as the provisional baseline.
+  The 1.5× target counts persistent local and remote PaneBind copies together.
 
 ## Git discipline
 

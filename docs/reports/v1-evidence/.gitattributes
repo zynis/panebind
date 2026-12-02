@@ -1,4 +1,0 @@
-# Preserve byte hashes of review evidence across Windows and non-Windows checkouts.
-*.jsonl text eol=lf
-*.txt text eol=lf
-*.json text eol=lf
